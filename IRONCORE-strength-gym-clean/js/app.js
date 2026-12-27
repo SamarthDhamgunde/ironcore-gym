@@ -198,3 +198,249 @@ document.getElementById('newsForm').addEventListener('submit',function(e){
   });
   if(lightbox) lightbox.setAttribute('role','dialog');
 })();
+
+  // =========================================
+  // Login Page Logic
+  // =========================================
+  const loginForm = document.getElementById('loginForm');
+  if (loginForm) {
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const emailError = document.getElementById('emailError');
+    const passwordError = document.getElementById('passwordError');
+    const togglePasswordBtn = document.getElementById('togglePassword');
+    const eyeIcon = document.getElementById('eyeIcon');
+    const submitBtn = document.getElementById('submitBtn');
+    const submitBtnText = document.getElementById('submitBtnText');
+    const googleBtn = document.getElementById('googleBtn');
+    const forgotLink = document.getElementById('forgotLink');
+    const signupLink = document.getElementById('signupLink');
+
+    if (togglePasswordBtn && passwordInput && eyeIcon) {
+      togglePasswordBtn.addEventListener('click', () => {
+        const isPassword = passwordInput.type === 'password';
+        passwordInput.type = isPassword ? 'text' : 'password';
+        togglePasswordBtn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+        togglePasswordBtn.setAttribute('title', isPassword ? 'Hide password' : 'Show password');
+        eyeIcon.innerHTML = isPassword ? EYE_CLOSED_SVG : EYE_OPEN_SVG;
+      });
+    }
+
+    if (emailInput && emailError) {
+      emailInput.addEventListener('input', () => {
+        emailInput.classList.remove('is-invalid');
+        emailError.classList.remove('visible');
+      });
+    }
+
+    if (passwordInput && passwordError) {
+      passwordInput.addEventListener('input', () => {
+        passwordInput.classList.remove('is-invalid');
+        passwordError.classList.remove('visible');
+      });
+    }
+
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let valid = true;
+
+      if (emailInput && emailError && !isValidEmail(emailInput.value)) {
+        emailInput.classList.add('is-invalid');
+        emailError.classList.add('visible');
+        valid = false;
+      }
+
+      if (passwordInput && passwordError && passwordInput.value.trim() === '') {
+        passwordInput.classList.add('is-invalid');
+        passwordError.classList.add('visible');
+        valid = false;
+      }
+
+      if (!valid) return;
+
+      if (submitBtn && submitBtnText) {
+        submitBtn.disabled = true;
+        submitBtn.classList.add('loading');
+        submitBtnText.textContent = 'Logging in...';
+
+        setTimeout(() => {
+          submitBtn.disabled = false;
+          submitBtn.classList.remove('loading');
+          submitBtnText.textContent = 'Log In';
+          showToast('Welcome back! Redirecting to your training dashboard...', true);
+        }, 1400);
+      }
+    });
+
+    if (googleBtn) {
+      googleBtn.addEventListener('click', () => {
+        showToast('Opening Google Sign-In (demo mode)...');
+      });
+    }
+
+    if (forgotLink) {
+      forgotLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        showToast('Password reset link feature (demo mode).');
+      });
+    }
+
+    if (signupLink) {
+      signupLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        showToast('Redirecting to Sign Up page (demo mode)...');
+      });
+    }
+  }
+
+  // =========================================
+  // Sign Up Page Logic
+  // =========================================
+  const signupForm = document.getElementById('signupForm');
+  if (signupForm) {
+    const fullNameInput = document.getElementById('fullName');
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const confirmPasswordInput = document.getElementById('confirmPassword');
+    const termsCheckbox = document.getElementById('terms');
+
+    const fullNameError = document.getElementById('fullNameError');
+    const emailError = document.getElementById('emailError');
+    const passwordError = document.getElementById('passwordError');
+    const confirmPasswordError = document.getElementById('confirmPasswordError');
+    const termsError = document.getElementById('termsError');
+
+    const toggleButtons = document.querySelectorAll('.toggle-password');
+    const submitBtn = document.getElementById('submitBtn');
+    const submitBtnText = document.getElementById('submitBtnText');
+    const googleBtn = document.getElementById('googleBtn');
+    const termsLink = document.getElementById('termsLink');
+    const privacyLink = document.getElementById('privacyLink');
+
+    toggleButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-target');
+        const input = targetId ? document.getElementById(targetId) : null;
+        const svg = btn.querySelector('svg');
+        if (!input || !svg) return;
+
+        const isPassword = input.type === 'password';
+        input.type = isPassword ? 'text' : 'password';
+        btn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+        btn.setAttribute('title', isPassword ? 'Hide password' : 'Show password');
+        svg.innerHTML = isPassword ? EYE_CLOSED_SVG : EYE_OPEN_SVG;
+      });
+    });
+
+    if (fullNameInput && fullNameError) {
+      fullNameInput.addEventListener('input', () => {
+        fullNameInput.classList.remove('is-invalid');
+        fullNameError.classList.remove('visible');
+      });
+    }
+
+    if (emailInput && emailError) {
+      emailInput.addEventListener('input', () => {
+        emailInput.classList.remove('is-invalid');
+        emailError.classList.remove('visible');
+      });
+    }
+
+    if (passwordInput && passwordError) {
+      passwordInput.addEventListener('input', () => {
+        passwordInput.classList.remove('is-invalid');
+        passwordError.classList.remove('visible');
+      });
+    }
+
+    if (confirmPasswordInput && confirmPasswordError) {
+      confirmPasswordInput.addEventListener('input', () => {
+        confirmPasswordInput.classList.remove('is-invalid');
+        confirmPasswordError.classList.remove('visible');
+      });
+    }
+
+    if (termsCheckbox && termsError) {
+      termsCheckbox.addEventListener('change', () => {
+        termsCheckbox.classList.remove('is-invalid');
+        termsError.classList.remove('visible');
+      });
+    }
+
+    signupForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let valid = true;
+
+      if (fullNameInput && fullNameError && fullNameInput.value.trim().length < 2) {
+        fullNameInput.classList.add('is-invalid');
+        fullNameError.classList.add('visible');
+        valid = false;
+      }
+
+      if (emailInput && emailError && !isValidEmail(emailInput.value)) {
+        emailInput.classList.add('is-invalid');
+        emailError.classList.add('visible');
+        valid = false;
+      }
+
+      if (passwordInput && passwordError && passwordInput.value.length < 6) {
+        passwordInput.classList.add('is-invalid');
+        passwordError.classList.add('visible');
+        valid = false;
+      }
+
+      if (
+        confirmPasswordInput &&
+        confirmPasswordError &&
+        passwordInput &&
+        (confirmPasswordInput.value === '' ||
+          confirmPasswordInput.value !== passwordInput.value)
+      ) {
+        confirmPasswordInput.classList.add('is-invalid');
+        confirmPasswordError.classList.add('visible');
+        valid = false;
+      }
+
+      if (termsCheckbox && termsError && !termsCheckbox.checked) {
+        termsCheckbox.classList.add('is-invalid');
+        termsError.classList.add('visible');
+        valid = false;
+      }
+
+      if (!valid) return;
+
+      if (submitBtn && submitBtnText) {
+        submitBtn.disabled = true;
+        submitBtn.classList.add('loading');
+        submitBtnText.textContent = 'Creating Account...';
+
+        setTimeout(() => {
+          submitBtn.disabled = false;
+          submitBtn.classList.remove('loading');
+          submitBtnText.textContent = 'Create Account';
+          showToast('Account created! Welcome to your training journey.', true);
+        }, 1500);
+      }
+    });
+
+    if (googleBtn) {
+      googleBtn.addEventListener('click', () => {
+        showToast('Opening Google Sign-Up (demo mode)...');
+      });
+    }
+
+    if (termsLink) {
+      termsLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        showToast('Terms of Service modal (demo mode).');
+      });
+    }
+
+    if (privacyLink) {
+      privacyLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        showToast('Privacy Policy modal (demo mode).');
+      });
+    }
+  }
+})();
